@@ -1,0 +1,16 @@
+{
+  "p95_ms": 296.8999,
+  "p99_ms": 1866.4493,
+  "avg_ms": 249.6035,
+  "rps_total": 18.4554,
+  "error_rate": 0.0128,
+  "rps_by_instance": {
+    "instance=172.19.0.5:8000": 9.2008,
+    "instance=172.19.0.8:8000": 9.2545
+  },
+  "tokens_per_s_by_type": {
+    "type=input": 1342.2063,
+    "type=output": 711.5231
+  },
+  "cost_usd_per_hour": 4.2595
+}

@@ -103,9 +103,17 @@ $ curl -X POST http://localhost/ask
 ## Part 3: Cloud Deployment
 
 ### Exercise 3.1: Railway deployment
-- URL: (điền sau khi deploy)
+- URL: **https://agent-production-694f86a4.up.railway.app**
 - Screenshot: `screenshots/dashboard.png`, `screenshots/running.png`, `screenshots/test.png`
-- Đã deploy chính agent Part 6 (`06-lab-complete/`) kèm Redis trên Railway, chi tiết trong `DEPLOYMENT.md`.
+- Đã deploy chính agent Part 6 (`06-lab-complete/`, Root Directory `/06-lab-complete`) kèm Redis trên Railway, chi tiết trong `DEPLOYMENT.md`.
+- 4 lệnh tự kiểm tra CP6 (`lab14_outputs/p3_railway_check.txt`):
+```
+/health          -> 200
+/ready           -> 200
+/ask (không key) -> 401
+/ask (có key)    -> 200
+```
+- Ghi chú: Railway đã ngừng cho service mới bật "Config-as-code", nên builder Dockerfile và healthcheck `/health` (giống `railway.toml`) được đặt trong tab Settings của service.
 
 ### So sánh `railway.toml` và `render.yaml`
 | | `railway.toml` | `render.yaml` |
@@ -256,8 +264,24 @@ Total messages: 10
 ---
 
 ## Part 6: Output `check_production_ready.py` (phần "📋 Checklist Deliverable")
+Chạy `python check_production_ready.py` (bản đầy đủ, có Docker) trong `06-lab-complete/`, output đầy đủ ở `lab14_outputs/p6_check_production_ready.txt`:
 ```
-(điền sau khi chạy lại bản đầy đủ)
+  📋 Checklist Deliverable
+     ✅ Dockerfile (multi-stage, < 500 MB)
+     ✅ docker-compose.yml (agent + redis)
+     ✅ .dockerignore
+     ✅ Health check endpoint (GET /health)
+     ✅ Readiness endpoint (GET /ready)
+     ✅ API Key authentication
+     ✅ Rate limiting
+     ✅ Cost guard
+     ✅ Config từ environment variables
+     ✅ Structured logging
+     ✅ Graceful shutdown
+     ✅ Public URL ready (Railway / Render config)
+----------------------------------------------------------------
+  Result: 12/12 tiêu chí đạt · 41/41 checks passed
+  🎉 PASS 12/12 — PRODUCTION READY! Deploy nào!
 ```
 
 ---
@@ -267,5 +291,6 @@ Total messages: 10
 |---|---|---|---|
 | 1 | Nhờ Claude giải thích slide Day 14 và repo lab cho người không chuyên kỹ thuật, vẽ sơ đồ | Bài giải thích, sơ đồ draw.io quy trình lab và kiến trúc hệ thống, file hướng dẫn từng bước | Đọc lại, đối chiếu với `CODE_LAB.md`, `RUBRIC.md` |
 | 2 | Nhờ Claude viết code các chỗ TODO Part 6 (`app/*.py`, Dockerfile, compose, `.dockerignore`, `.env.example`, `railway.toml`) | Code hoàn chỉnh kèm phần giải thích từng file | Chạy `check_production_ready.py` trên máy mình; lần đầu lỗi `Permission denied` trong container (file chỉ có quyền đọc cho chủ) → sửa Dockerfile thêm `COPY --chown`, chạy lại |
-| 3 | Nhờ Claude viết các script tự động `lab14_auto/` và cho Claude truy cập thư mục repo để ghi file, đọc kết quả | Script chạy Part 1–7 và lưu output vào `lab14_outputs/`; Claude đọc output thật để soạn `MISSION_ANSWERS.md`, `BENCHMARK_REPORT.md` | Mình tự chạy các script trên máy mình; mọi con số lấy từ file JSON/CSV/log trong repo, không ước lượng |
+| 3 | Nhờ Claude viết các script tự động `lab14_auto/`, cho Claude truy cập thư mục repo để ghi file, đọc kết quả, và thao tác trên Railway (tạo project, Redis, biến môi trường, domain) qua trình duyệt | Script chạy Part 1–7 và lưu output vào `lab14_outputs/`; Claude đọc output thật để soạn `MISSION_ANSWERS.md`, `BENCHMARK_REPORT.md` | Mình tự chạy các script trên máy mình; mọi con số lấy từ file JSON/CSV/log trong repo, không ước lượng |
 | 4 | Nhờ Claude gợi ý cách sửa `KNOWLEDGE_BASE` cho 2 câu eval sai | Thêm 2 tài liệu (HPA, JWT) theo đúng `missing_keywords` | Chạy lại eval: 23/23, không regression, exit code 0 |
+| 5 | Nhờ Claude chạy Part 7 production (stack Prometheus/Grafana/Jaeger, Locust, chaos A–E): Claude viết `lab14_auto/cp8.sh`, chụp Grafana/Jaeger/Prometheus bằng trình duyệt, tìm trace chậm và trace lỗi qua API Jaeger | 4 ảnh Part 7, bảng chaos, trace + log cùng `trace_id`, bảng scaling, phát hiện lỗi `PYTHONUSERBASE` trong Dockerfile production của repo | Mình tự chạy script và lệnh `grep_trace_logs.sh` trên máy; đối chiếu số trong report với `lab14_outputs/p7_*`, `benchmark-results/*.csv` |

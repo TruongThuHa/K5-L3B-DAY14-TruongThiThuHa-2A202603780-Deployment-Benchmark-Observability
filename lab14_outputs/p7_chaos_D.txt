@@ -1,0 +1,7 @@
+  … 1s: {'LLMCostBurnRateHigh': 'firing'}
+  … 11s: {'LLMCostBurnRateHigh': 'firing', 'AgentInstanceDown': 'pending'}
+  … 21s: {'LLMCostBurnRateHigh': 'firing', 'AgentInstanceDown': 'pending'}
+  … 31s: {'AgentInstanceDown': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  🔥 AgentInstanceDown FIRING sau 41 giây
+{"firing": ["AgentInstanceDown"], "seconds_from_change": {"AgentInstanceDown": 41}}
+container: k5-day14-observability-agent-1

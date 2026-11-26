@@ -1,0 +1,5 @@
+$ BASE=https://agent-production-694f86a4.up.railway.app
+/health          -> 200
+/ready           -> 200
+/ask (không key) -> 401
+/ask (có key)    -> 200

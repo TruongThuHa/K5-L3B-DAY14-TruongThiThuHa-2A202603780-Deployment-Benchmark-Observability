@@ -1,0 +1,471 @@
+
+════════ Bật stack (1 agent) ════════
+#1 [internal] load local bake definitions
+#1 reading from stdin 785B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.52kB 0.1s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 2.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 145B done
+#4 DONE 0.0s
+
+#5 [builder 1/4] FROM docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+#5 resolve docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 289B done
+#6 DONE 0.0s
+
+#7 [builder 3/4] COPY requirements.txt .
+#7 CACHED
+
+#8 [runtime 3/7] WORKDIR /app
+#8 CACHED
+
+#9 [builder 2/4] WORKDIR /build
+#9 CACHED
+
+#10 [runtime 4/7] COPY --from=builder /root/.local /home/agent/.local
+#10 CACHED
+
+#11 [runtime 5/7] COPY app/ ./app/
+#11 CACHED
+
+#12 [runtime 2/7] RUN groupadd -r agent && useradd -r -g agent -d /app agent
+#12 CACHED
+
+#13 [runtime 6/7] COPY utils/ ./utils/
+#13 CACHED
+
+#14 [builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#14 CACHED
+
+#15 [runtime 7/7] RUN chown -R agent:agent /app
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:b1c3e654f607e18d5ccc0b3b01983ea748b57977d04107030481d1fef849a1c9 0.0s done
+#16 exporting config sha256:86790a728d2681cfb6b828bd8b2956ded03470e5815d92f5f2d74213d37ef53d done
+#16 exporting attestation manifest sha256:70217398baea0a9a78dad3dde17b41d519cf8e2015a7a2bead6cc0c587248296 0.0s done
+#16 exporting manifest list sha256:151248902498714841febda9ffacbd5cdd74692aa7d04048637e11ee77990095 done
+#16 naming to docker.io/library/k5-day14-observability-agent:latest done
+#16 unpacking to docker.io/library/k5-day14-observability-agent:latest done
+#16 DONE 0.1s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ k5-day14-observability-agent  Built
+ Network k5-day14-observability_obs_net  Creating
+ Network k5-day14-observability_obs_net  Created
+ Container k5-day14-observability-jaeger-1  Creating
+ Container k5-day14-observability-prometheus-1  Creating
+ Container k5-day14-observability-jaeger-1  Created
+ Container k5-day14-observability-agent-1  Creating
+ Container k5-day14-observability-prometheus-1  Created
+ Container k5-day14-observability-grafana-1  Creating
+ Container k5-day14-observability-agent-1  Created
+ Container k5-day14-observability-nginx-1  Creating
+ Container k5-day14-observability-grafana-1  Created
+ Container k5-day14-observability-nginx-1  Created
+ Container k5-day14-observability-locust-1  Creating
+ Container k5-day14-observability-locust-1  Created
+ Container k5-day14-observability-prometheus-1  Starting
+ Container k5-day14-observability-jaeger-1  Starting
+ Container k5-day14-observability-jaeger-1  Started
+ Container k5-day14-observability-agent-1  Starting
+ Container k5-day14-observability-prometheus-1  Started
+ Container k5-day14-observability-grafana-1  Starting
+ Container k5-day14-observability-grafana-1  Started
+ Container k5-day14-observability-agent-1  Started
+ Container k5-day14-observability-nginx-1  Starting
+ Container k5-day14-observability-nginx-1  Started
+ Container k5-day14-observability-locust-1  Starting
+ Container k5-day14-observability-locust-1  Started
+
+════════ Benchmark scaling: 1 instance (2 phút) ════════
+
+[2026-11-26 15:13:02,357] 415beff87504/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-26 15:13:02,619] 415beff87504/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /ask                                                                            6420    64(1.00%) |    382      94    6096    210 |   53.76        0.54
+GET      /health                                                                          650     0(0.00%) |    114       1    4622      4 |    5.44        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      7070    64(0.91%) |    357       1    6096    200 |   59.20        0.54
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /ask                                                                                  210    220    250    290    680   1600   2100   4100   5000   6100   6100   6420
+GET      /health                                                                                 4      8     19     35    180    500   1400   3900   4600   4600   4600    650
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            200    220    240    270    630   1300   2100   4000   5000   6100   6100   7070
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+64                 POST /ask: HTTPError('503 Server Error: Service Unavailable for url: /ask')                         
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+════════ Benchmark scaling: 3 instance (2 phút) ════════
+ Container k5-day14-observability-prometheus-1  Running
+ Container k5-day14-observability-jaeger-1  Running
+ Container k5-day14-observability-grafana-1  Running
+ Container k5-day14-observability-agent-1  Running
+ Container k5-day14-observability-agent-2  Running
+ Container k5-day14-observability-agent-3  Creating
+ Container k5-day14-observability-agent-3  Created
+ Container k5-day14-observability-nginx-1  Running
+ Container k5-day14-observability-locust-1  Running
+ Container k5-day14-observability-agent-3  Starting
+ Container k5-day14-observability-agent-3  Started
+
+[2026-11-26 15:15:27,911] 09d90465de01/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-26 15:15:28,022] 09d90465de01/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /ask                                                                            7138    55(0.77%) |    241      92    1837    200 |   59.76        0.46
+GET      /health                                                                          696     0(0.00%) |      6       1     320      3 |    5.83        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      7834    55(0.70%) |    220       1    1837    190 |   65.59        0.46
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /ask                                                                                  200    210    210    220    230    250   1700   1700   1700   1800   1800   7138
+GET      /health                                                                                 3      4      4      5      7     13     36     58    320    320    320    696
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            190    210    210    220    220    240   1700   1700   1700   1800   1800   7834
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+55                 POST /ask: HTTPError('503 Server Error: Service Unavailable for url: /ask')                         
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+════════ Tạo tải nền 30 user (chạy suốt phần còn lại) ════════
+ Container k5-day14-observability-prometheus-1  Running
+ Container k5-day14-observability-jaeger-1  Running
+ Container k5-day14-observability-grafana-1  Running
+ Container k5-day14-observability-agent-1  Running
+ Container k5-day14-observability-agent-2  Running
+ Container k5-day14-observability-nginx-1  Running
+ Container k5-day14-observability-locust-1  Running
+ Container k5-day14-observability-jaeger-1  Running
+ Container k5-day14-observability-agent-1  Running
+ Container k5-day14-observability-agent-2  Running
+ Container k5-day14-observability-nginx-1  Running
+Chờ 2 phút cho dashboard có dữ liệu...
+
+════════ Exercise 7.4 · Golden Signals ════════
+{
+  "p95_ms": 296.8999,
+  "p99_ms": 1866.4493,
+  "avg_ms": 249.6035,
+  "rps_total": 18.4554,
+  "error_rate": 0.0128,
+  "rps_by_instance": {
+    "instance=172.19.0.5:8000": 9.2008,
+    "instance=172.19.0.8:8000": 9.2545
+  },
+  "tokens_per_s_by_type": {
+    "type=input": 1342.2063,
+    "type=output": 711.5231
+  },
+  "cost_usd_per_hour": 4.2595
+}
+$ curl -i http://localhost:8080/metrics
+HTTP/1.1 404 Not Found
+Server: nginx/1.28.3
+Date: Thu, 26 Nov 2026 15:17:45 GMT
+Content-Type: text/html
+Content-Length: 153
+
+════════ Exercise 7.5 · Trace chậm + trace lỗi ════════
+Traceback (most recent call last):
+  File "/Users/hongphuong/Documents/K5-L3B-DAY14-TruongThiThuHa-2A202603780-Deployment-Benchmark-Observability/lab14_auto/obs_helper.py", line 115, in <module>
+    traces()
+    ~~~~~~^^
+  File "/Users/hongphuong/Documents/K5-L3B-DAY14-TruongThiThuHa-2A202603780-Deployment-Benchmark-Observability/lab14_auto/obs_helper.py", line 100, in traces
+    all_t = get(base)["data"]
+            ~~~^^^^^^
+  File "/Users/hongphuong/Documents/K5-L3B-DAY14-TruongThiThuHa-2A202603780-Deployment-Benchmark-Observability/lab14_auto/obs_helper.py", line 13, in get
+    with urllib.request.urlopen(url, timeout=10) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json; print(json.load(open('/Users/hongphuong/Documents/K5-L3B-DAY14-TruongThiThuHa-2A202603780-Deployment-Benchmark-Observability/lab14_outputs/p7_traces.json'))['slow']['trace_id'])
+                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json; e=json.load(open('/Users/hongphuong/Documents/K5-L3B-DAY14-TruongThiThuHa-2A202603780-Deployment-Benchmark-Observability/lab14_outputs/p7_traces.json'))['error']; print(e['trace_id'] if e else '')
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+$ docker compose logs agent | grep 
+{"event":"tracing_enabled","endpoint":"http://jaeger:4318"}
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+
+$ docker compose logs agent | grep llm_error | head -3
+{"ts": "2026-11-26T15:11:04.417510+00:00", "level": "INFO", "service": "observable-agent", "instance": "0485a23fada6", "event": "llm_error", "trace_id": "cb43b21c848df789b746115c4b55cd62", "span_id": "bad60363730c5a97", "request_id": "cc61e1204e62", "error": "Upstream LLM error: 503 Service Unavailable (mock)"}
+{"ts": "2026-11-26T15:11:14.258200+00:00", "level": "INFO", "service": "observable-agent", "instance": "3e5f3b5f1d08", "event": "llm_error", "trace_id": "8e9d84d536f792cbea03ad5dda81a136", "span_id": "9ddd41175691168b", "request_id": "129bffab0fca", "error": "Upstream LLM error: 503 Service Unavailable (mock)"}
+{"ts": "2026-11-26T15:11:19.848834+00:00", "level": "INFO", "service": "observable-agent", "instance": "3e5f3b5f1d08", "event": "llm_error", "trace_id": "4698e9df8fff2162c3f00cb47c140c48", "span_id": "c7bb69772d41ee62", "request_id": "247cf2df7210", "error": "Upstream LLM error: 503 Service Unavailable (mock)"}
+
+════════ Exercise 7.6 · Unit test alert rules ════════
+Processing test file: /p/alert_rules_test.yml
+  SUCCESS
+
+
+════════ Thí nghiệm A · MOCK_ERROR_RATE=0.2 ════════
+ Container k5-day14-observability-jaeger-1  Running
+ Container k5-day14-observability-prometheus-1  Running
+ Container k5-day14-observability-grafana-1  Running
+ Container k5-day14-observability-agent-2  Recreate
+ Container k5-day14-observability-agent-1  Recreate
+ Container k5-day14-observability-agent-2  Recreated
+ Container k5-day14-observability-agent-1  Recreated
+ Container k5-day14-observability-nginx-1  Running
+ Container k5-day14-observability-locust-1  Running
+ Container k5-day14-observability-agent-2  Starting
+ Container k5-day14-observability-agent-2  Started
+ Container k5-day14-observability-agent-1  Starting
+ Container k5-day14-observability-agent-1  Started
+  … 3s: {'LLMCostBurnRateHigh': 'firing'}
+  … 13s: {'LLMCostBurnRateHigh': 'firing'}
+  … 24s: {'AgentHighErrorRate': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 34s: {'AgentHighErrorRate': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 44s: {'AgentHighErrorRate': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 54s: {'AgentHighErrorRate': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 64s: {'AgentHighErrorRate': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 74s: {'LLMCostBurnRateHigh': 'firing', 'AgentHighErrorRate': 'pending'}
+  🔥 AgentHighErrorRate FIRING sau 84 giây
+{"firing": ["AgentHighErrorRate"], "seconds_from_change": {"AgentHighErrorRate": 84}}
+
+════════ Thí nghiệm B · thêm MOCK_SLOW_RATE=0.3 (giữ A) → 2 alert cùng firing ════════
+ Container k5-day14-observability-jaeger-1  Running
+ Container k5-day14-observability-prometheus-1  Running
+ Container k5-day14-observability-grafana-1  Running
+ Container k5-day14-observability-agent-2  Recreate
+ Container k5-day14-observability-agent-1  Recreate
+ Container k5-day14-observability-agent-2  Recreated
+ Container k5-day14-observability-agent-1  Recreated
+ Container k5-day14-observability-nginx-1  Running
+ Container k5-day14-observability-locust-1  Running
+ Container k5-day14-observability-agent-1  Starting
+ Container k5-day14-observability-agent-1  Started
+ Container k5-day14-observability-agent-2  Starting
+ Container k5-day14-observability-agent-2  Started
+  🔥 AgentHighErrorRate FIRING sau 3 giây
+  … 3s: {'AgentHighErrorRate': 'firing', 'LLMCostBurnRateHigh': 'firing'}
+  … 13s: {'AgentHighErrorRate': 'firing', 'AgentInstanceDown': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 23s: {'AgentHighErrorRate': 'firing', 'LLMCostBurnRateHigh': 'firing'}
+  … 33s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 43s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 53s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 64s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending'}
+  … 74s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending'}
+  … 84s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending'}
+  … 94s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending'}
+  … 104s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending'}
+  … 114s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending'}
+  … 124s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending'}
+  … 134s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending'}
+  … 144s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'pending'}
+  🔥 AgentHighLatencyP95 FIRING sau 154 giây
+{"firing": ["AgentHighErrorRate", "AgentHighLatencyP95"], "seconds_from_change": {"AgentHighErrorRate": 3, "AgentHighLatencyP95": 154}}
+⏸  Đang chờ Claude chụp ảnh (ALERTS)... (tự chạy tiếp sau tối đa 15 phút)
+▶️  Chạy tiếp
+
+════════ Thí nghiệm C · LLM_MODEL=mock-llm-large ════════
+ Container k5-day14-observability-prometheus-1  Running
+ Container k5-day14-observability-jaeger-1  Running
+ Container k5-day14-observability-grafana-1  Running
+ Container k5-day14-observability-agent-1  Recreate
+ Container k5-day14-observability-agent-2  Recreate
+ Container k5-day14-observability-agent-2  Recreated
+ Container k5-day14-observability-agent-1  Recreated
+ Container k5-day14-observability-nginx-1  Running
+ Container k5-day14-observability-locust-1  Running
+ Container k5-day14-observability-agent-2  Starting
+ Container k5-day14-observability-agent-2  Started
+ Container k5-day14-observability-agent-1  Starting
+ Container k5-day14-observability-agent-1  Started
+  … 3s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'firing'}
+  … 13s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'firing', 'AgentInstanceDown': 'pending'}
+  … 23s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'firing'}
+  … 33s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'firing', 'LLMCostBurnRateHigh': 'pending'}
+  … 43s: {'AgentHighErrorRate': 'firing', 'AgentHighLatencyP95': 'firing', 'LLMCostBurnRateHigh': 'pending'}
+  … 53s: {'LLMCostBurnRateHigh': 'pending'}
+  … 63s: {'LLMCostBurnRateHigh': 'pending'}
+  … 73s: {'LLMCostBurnRateHigh': 'pending'}
+  … 83s: {'LLMCostBurnRateHigh': 'pending'}
+  … 93s: {'LLMCostBurnRateHigh': 'pending'}
+  … 103s: {'LLMCostBurnRateHigh': 'pending'}
+  … 113s: {'LLMCostBurnRateHigh': 'pending'}
+  … 123s: {'LLMCostBurnRateHigh': 'pending'}
+  … 133s: {'LLMCostBurnRateHigh': 'pending'}
+  … 143s: {'LLMCostBurnRateHigh': 'pending'}
+  🔥 LLMCostBurnRateHigh FIRING sau 153 giây
+{"firing": ["LLMCostBurnRateHigh"], "seconds_from_change": {"LLMCostBurnRateHigh": 153}}
+
+════════ Thí nghiệm D · docker pause 1 instance ════════
+ Container k5-day14-observability-prometheus-1  Running
+ Container k5-day14-observability-jaeger-1  Running
+ Container k5-day14-observability-grafana-1  Running
+ Container k5-day14-observability-agent-2  Recreate
+ Container k5-day14-observability-agent-1  Recreate
+ Container k5-day14-observability-agent-1  Recreated
+ Container k5-day14-observability-agent-2  Recreated
+ Container k5-day14-observability-nginx-1  Running
+ Container k5-day14-observability-locust-1  Running
+ Container k5-day14-observability-agent-2  Starting
+ Container k5-day14-observability-agent-2  Started
+ Container k5-day14-observability-agent-1  Starting
+ Container k5-day14-observability-agent-1  Started
+Pause k5-day14-observability-agent-1
+  … 1s: {'LLMCostBurnRateHigh': 'firing'}
+  … 11s: {'LLMCostBurnRateHigh': 'firing', 'AgentInstanceDown': 'pending'}
+  … 21s: {'LLMCostBurnRateHigh': 'firing', 'AgentInstanceDown': 'pending'}
+  … 31s: {'AgentInstanceDown': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  🔥 AgentInstanceDown FIRING sau 41 giây
+{"firing": ["AgentInstanceDown"], "seconds_from_change": {"AgentInstanceDown": 41}}
+
+════════ Thí nghiệm E · AGENT_VERSION=v1 (theo dõi 4 phút) ════════
+ Container k5-day14-observability-jaeger-1  Running
+ Container k5-day14-observability-prometheus-1  Running
+ Container k5-day14-observability-grafana-1  Running
+ Container k5-day14-observability-agent-1  Recreate
+ Container k5-day14-observability-agent-2  Recreate
+ Container k5-day14-observability-agent-1  Recreated
+ Container k5-day14-observability-agent-2  Recreated
+ Container k5-day14-observability-nginx-1  Running
+ Container k5-day14-observability-locust-1  Running
+ Container k5-day14-observability-agent-1  Starting
+ Container k5-day14-observability-agent-1  Started
+ Container k5-day14-observability-agent-2  Starting
+ Container k5-day14-observability-agent-2  Started
+{"watched_s": 240, "alerts_seen": {"AgentInstanceDown": "firing", "LLMCostBurnRateHigh": "firing"}}
+
+════════ Trả cấu hình, chờ chụp Grafana/Jaeger, dừng tải, chép CSV, dọn stack ════════
+ Container k5-day14-observability-prometheus-1  Running
+ Container k5-day14-observability-jaeger-1  Running
+ Container k5-day14-observability-grafana-1  Running
+ Container k5-day14-observability-agent-1  Recreate
+ Container k5-day14-observability-agent-2  Recreate
+ Container k5-day14-observability-agent-2  Recreated
+ Container k5-day14-observability-agent-1  Recreated
+ Container k5-day14-observability-nginx-1  Running
+ Container k5-day14-observability-locust-1  Running
+ Container k5-day14-observability-agent-2  Starting
+ Container k5-day14-observability-agent-2  Started
+ Container k5-day14-observability-agent-1  Starting
+ Container k5-day14-observability-agent-1  Started
+Chờ 2 phút cho dashboard ổn định...
+⏸  Đang chờ Claude chụp ảnh (FINAL)... (tự chạy tiếp sau tối đa 15 phút)
+▶️  Chạy tiếp
+/Users/hongphuong/Documents/K5-L3B-DAY14-TruongThiThuHa-2A202603780-Deployment-Benchmark-Observability/benchmark-results:
+scale_1_exceptions.csv
+scale_1_failures.csv
+scale_1_stats.csv
+scale_1_stats_history.csv
+scale_3_exceptions.csv
+scale_3_failures.csv
+scale_3_stats.csv
+scale_3_stats_history.csv
+
+/Users/hongphuong/Documents/K5-L3B-DAY14-TruongThiThuHa-2A202603780-Deployment-Benchmark-Observability/screenshots:
+dashboard.png
+grafana-dashboard.png
+jaeger-error-trace.png
+jaeger-slow-trace.png
+prometheus-alert-firing.png
+running.png
+test.png
+ Container k5-day14-observability-grafana-1  Stopping
+ Container k5-day14-observability-locust-1  Stopping
+ Container k5-day14-observability-locust-1  Stopped
+ Container k5-day14-observability-locust-1  Removing
+ Container k5-day14-observability-locust-1  Removed
+ Container k5-day14-observability-nginx-1  Stopping
+ Container k5-day14-observability-grafana-1  Stopped
+ Container k5-day14-observability-grafana-1  Removing
+ Container k5-day14-observability-nginx-1  Stopped
+ Container k5-day14-observability-nginx-1  Removing
+ Container k5-day14-observability-grafana-1  Removed
+ Container k5-day14-observability-prometheus-1  Stopping
+ Container k5-day14-observability-nginx-1  Removed
+ Container k5-day14-observability-agent-1  Stopping
+ Container k5-day14-observability-agent-2  Stopping
+ Container k5-day14-observability-prometheus-1  Stopped
+ Container k5-day14-observability-prometheus-1  Removing
+ Container k5-day14-observability-prometheus-1  Removed
+ Container k5-day14-observability-agent-1  Stopped
+ Container k5-day14-observability-agent-1  Removing
+ Container k5-day14-observability-agent-2  Stopped
+ Container k5-day14-observability-agent-2  Removing
+ Container k5-day14-observability-agent-1  Removed
+ Container k5-day14-observability-agent-2  Removed
+ Container k5-day14-observability-jaeger-1  Stopping
+ Container k5-day14-observability-jaeger-1  Stopped
+ Container k5-day14-observability-jaeger-1  Removing
+ Container k5-day14-observability-jaeger-1  Removed
+ Network k5-day14-observability_obs_net  Removing
+ Network k5-day14-observability_obs_net  Removed
+
+════════ XONG CP8 ════════
+Quay lại chat, nhắn mình: xong cp8

@@ -27,6 +27,8 @@ USER agent
 
 ENV PATH=/home/agent/.local/bin:$PATH
 ENV PYTHONPATH=/app
+# Sửa lỗi: HOME của user agent là /app nên Python không thấy thư viện ở /home/agent/.local → chỉ rõ chỗ cài
+ENV PYTHONUSERBASE=/home/agent/.local
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 

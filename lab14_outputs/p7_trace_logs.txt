@@ -1,0 +1,9 @@
+$ docker compose logs agent | grep 
+{"event":"tracing_enabled","endpoint":"http://jaeger:4318"}
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+
+$ docker compose logs agent | grep llm_error | head -3
+{"ts": "2026-11-26T15:11:04.417510+00:00", "level": "INFO", "service": "observable-agent", "instance": "0485a23fada6", "event": "llm_error", "trace_id": "cb43b21c848df789b746115c4b55cd62", "span_id": "bad60363730c5a97", "request_id": "cc61e1204e62", "error": "Upstream LLM error: 503 Service Unavailable (mock)"}
+{"ts": "2026-11-26T15:11:14.258200+00:00", "level": "INFO", "service": "observable-agent", "instance": "3e5f3b5f1d08", "event": "llm_error", "trace_id": "8e9d84d536f792cbea03ad5dda81a136", "span_id": "9ddd41175691168b", "request_id": "129bffab0fca", "error": "Upstream LLM error: 503 Service Unavailable (mock)"}
+{"ts": "2026-11-26T15:11:19.848834+00:00", "level": "INFO", "service": "observable-agent", "instance": "3e5f3b5f1d08", "event": "llm_error", "trace_id": "4698e9df8fff2162c3f00cb47c140c48", "span_id": "c7bb69772d41ee62", "request_id": "247cf2df7210", "error": "Upstream LLM error: 503 Service Unavailable (mock)"}

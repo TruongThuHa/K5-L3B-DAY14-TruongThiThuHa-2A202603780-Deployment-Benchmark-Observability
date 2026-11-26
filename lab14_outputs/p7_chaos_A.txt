@@ -1,0 +1,10 @@
+  … 3s: {'LLMCostBurnRateHigh': 'firing'}
+  … 13s: {'LLMCostBurnRateHigh': 'firing'}
+  … 24s: {'AgentHighErrorRate': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 34s: {'AgentHighErrorRate': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 44s: {'AgentHighErrorRate': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 54s: {'AgentHighErrorRate': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 64s: {'AgentHighErrorRate': 'pending', 'LLMCostBurnRateHigh': 'firing'}
+  … 74s: {'LLMCostBurnRateHigh': 'firing', 'AgentHighErrorRate': 'pending'}
+  🔥 AgentHighErrorRate FIRING sau 84 giây
+{"firing": ["AgentHighErrorRate"], "seconds_from_change": {"AgentHighErrorRate": 84}}
