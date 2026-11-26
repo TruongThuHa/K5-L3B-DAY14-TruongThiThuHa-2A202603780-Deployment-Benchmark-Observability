@@ -1,0 +1,6 @@
+$ docker images | grep my-agent
+my-agent:advanced              8ac9ef29aea1        265MB         57.5MB        
+my-agent:develop               b510b71d99b9       1.67GB          415MB        
+develop  = 415 MB
+advanced = 58 MB
+giảm     = 86.2 %

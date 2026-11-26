@@ -1,0 +1,49 @@
+
+🧪 Eval agent tại http://localhost:8001
+
+  ✅ basic-01         score=1.00    238.4ms
+  ❌ docker-01        score=0.33    178.3ms
+  ❌ docker-02        score=0.00    162.0ms
+  ❌ probe-01         score=0.00    164.6ms
+  ❌ probe-02         score=0.00    156.2ms
+  ❌ reliability-01   score=0.00    141.7ms
+  ❌ config-01        score=0.00    162.9ms
+  ❌ security-01      score=0.00    147.8ms
+  ❌ security-02      score=0.00    147.6ms
+  ❌ scaling-01       score=0.00    189.1ms
+  ❌ scaling-02       score=0.00    194.9ms
+  ❌ scaling-03       score=0.00    143.6ms
+  ❌ bench-01         score=0.00    176.6ms
+  ❌ bench-02         score=0.00    133.2ms
+  ❌ obs-01           score=0.00    178.0ms
+  ❌ obs-02           score=0.00    151.8ms
+  ❌ obs-03           score=0.00    170.2ms
+  ❌ obs-04           score=0.00    186.9ms
+  ❌ obs-05           score=0.00    161.4ms
+  ❌ obs-06           score=0.00    180.0ms
+  ❌ slo-01           score=0.00    163.2ms
+  ❌ cost-01          score=0.00    189.3ms
+  ❌ cloud-01         score=0.00    186.2ms
+
+══════════════════════════════════════════════════════════
+  EVAL REPORT — agent v1
+══════════════════════════════════════════════════════════
+  Accuracy      : 4.3%  (1/23)
+  Errors        : 0
+  Latency (ms)  : p50=164.6  p95=194.3
+  Avg tokens    : 56.9
+  Total cost    : $0.000401   (cost / câu đúng: $0.00040095)
+  Theo category :
+    - benchmark      0/3  (0%)
+    - cost           0/1  (0%)
+    - deployment     1/3  (33%)
+    - docker         0/2  (0%)
+    - observability  0/6  (0%)
+    - reliability    0/3  (0%)
+    - scaling        0/3  (0%)
+    - security       0/2  (0%)
+──────────────────────────────────────────────────────────
+  Quality gate (accuracy ≥ 80%, không regression): ❌ FAIL
+══════════════════════════════════════════════════════════
+
+💾 Đã lưu report: reports/eval_v1.json

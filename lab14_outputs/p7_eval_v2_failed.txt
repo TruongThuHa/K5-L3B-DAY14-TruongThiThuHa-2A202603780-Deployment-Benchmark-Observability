@@ -1,0 +1,2 @@
+security-02 thiếu: ['token', 'hết hạn', 'chữ ký']
+scaling-03 thiếu: ['cpu', 'memory', 'custom metrics']

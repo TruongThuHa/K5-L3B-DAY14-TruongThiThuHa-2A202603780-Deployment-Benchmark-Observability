@@ -1,0 +1,32 @@
+Request 1 -> 200
+Request 2 -> 200
+Request 3 -> 200
+Request 4 -> 200
+Request 5 -> 200
+Request 6 -> 200
+Request 7 -> 200
+Request 8 -> 200
+Request 9 -> 200
+Request 10 -> 429
+Request 11 -> 429
+Request 12 -> 429
+Request 13 -> 429
+Request 14 -> 429
+Request 15 -> 429
+
+$ curl -i (sau khi vượt giới hạn)
+HTTP/1.1 429 Too Many Requests
+date: Thu, 26 Nov 2026 12:06:18 GMT
+server: uvicorn
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 0
+x-ratelimit-reset: 1795694839
+retry-after: 59
+content-length: 98
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-xss-protection: 1; mode=block
+referrer-policy: strict-origin-when-cross-origin
+
+{"detail":{"error":"Rate limit exceeded","limit":10,"window_seconds":60,"retry_after_seconds":59}}

@@ -1,0 +1,4 @@
+$ curl /health
+{"status":"ok","uptime_seconds":2.6,"version":"1.0.0","environment":"development","timestamp":"2026-11-26T12:06:26.198559+00:00","checks":{"memory":{"status":"ok","used_percent":85.7}}}
+$ curl /ready
+{"ready":true,"in_flight_requests":1}

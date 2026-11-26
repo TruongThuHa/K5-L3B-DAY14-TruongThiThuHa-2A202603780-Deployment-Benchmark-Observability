@@ -1,0 +1,11 @@
+$ docker compose ps
+SERVICE   STATUS                             PORTS
+agent     Up 25 seconds (health: starting)   8000/tcp
+nginx     Up 9 seconds                       0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+qdrant    Up 42 seconds (healthy)            6333-6334/tcp
+redis     Up 42 seconds (healthy)            6379/tcp
+
+$ curl http://localhost/health
+{"status":"ok","uptime_seconds":6.3,"version":"2.0.0","timestamp":"2026-11-26T12:05:52.717464"}
+$ curl -X POST http://localhost/ask
+{"answer":"Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic."}

@@ -1,0 +1,17 @@
+$ curl -i /ask (không có key)
+HTTP/1.1 401 Unauthorized
+date: Thu, 26 Nov 2026 12:06:09 GMT
+server: uvicorn
+content-length: 67
+content-type: application/json
+
+{"detail":"Missing API key. Include header: X-API-Key: <your-key>"}
+
+$ curl -i /ask (X-API-Key: secret-key-123)
+HTTP/1.1 200 OK
+date: Thu, 26 Nov 2026 12:06:09 GMT
+server: uvicorn
+content-length: 145
+content-type: application/json
+
+{"question":"Hello","answer":"Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic."}

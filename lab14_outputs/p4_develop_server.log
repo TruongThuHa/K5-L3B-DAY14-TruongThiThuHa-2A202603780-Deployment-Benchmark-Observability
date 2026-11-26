@@ -1,0 +1,16 @@
+INFO:     Will watch for changes in these directories: ['/Users/hongphuong/Documents/K5-L3B-DAY14-TruongThiThuHa-2A202603780-Deployment-Benchmark-Observability/04-api-gateway/develop']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [12532] using WatchFiles
+API Key: secret-key-123
+Test: curl -H 'X-API-Key: secret-key-123' http://localhost:8000/ask?question=hello
+INFO:     Started server process [12537]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51142 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51144 - "POST /ask HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51146 - "POST /ask HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [12537]
+INFO:     Stopping reloader process [12532]

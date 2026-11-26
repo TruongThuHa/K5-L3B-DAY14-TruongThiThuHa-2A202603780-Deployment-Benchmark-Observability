@@ -1,0 +1,18 @@
+$ curl /health
+{"status":"ok"}
+$ curl /ready
+{"status":"ready","redis":"ok"}
+$ curl -i /ask (X-API-Key: dev-key)
+HTTP/1.1 200 OK
+date: Thu, 26 Nov 2026 12:49:04 GMT
+server: uvicorn
+content-length: 169
+content-type: application/json
+
+{"question":"What is deployment?","answer":"Deployment là quá trình đưa code từ máy bạn lên server để người khác dùng được.","cost_usd":1.005e-05}
+$ docker compose logs agent | tail -5
+agent-1  | INFO:     192.168.65.1:28069 - "GET /health HTTP/1.1" 200 OK
+agent-1  | {"ts": "2026-11-26T12:49:05.596193+00:00", "lvl": "INFO", "event": "request", "method": "GET", "path": "/ready", "status": 200, "ms": 14.9}
+agent-1  | INFO:     192.168.65.1:51140 - "GET /ready HTTP/1.1" 200 OK
+agent-1  | {"ts": "2026-11-26T12:49:05.745720+00:00", "lvl": "INFO", "event": "request", "method": "POST", "path": "/ask", "status": 200, "ms": 133.1}
+agent-1  | INFO:     192.168.65.1:19612 - "POST /ask HTTP/1.1" 200 OK

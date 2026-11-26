@@ -1,0 +1,6 @@
+$ curl /health
+{"status":"ok","uptime_seconds":1.2,"version":"1.0.0","environment":"development","timestamp":"2026-11-26T12:02:39.289479+00:00"}
+$ curl /ready
+{"ready":true}
+$ curl -X POST /ask (JSON)
+{"question":"Hello","answer":"Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé.","model":"gpt-4o-mini"}

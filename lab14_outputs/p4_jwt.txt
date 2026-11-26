@@ -1,0 +1,13 @@
+$ POST /auth/token (student/demo123) -> token: eyJhbGciOiJI...(đã che)
+$ curl -i /ask -H "Authorization: Bearer <token>"
+HTTP/1.1 200 OK
+date: Thu, 26 Nov 2026 12:06:17 GMT
+server: uvicorn
+content-length: 215
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-xss-protection: 1; mode=block
+referrer-policy: strict-origin-when-cross-origin
+
+{"question":"Explain JWT","answer":"Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic.","usage":{"requests_remaining":9,"budget_remaining_usd":2.1e-05}}
